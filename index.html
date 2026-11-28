@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEON RONIN // SECTOR 09 — Procedural Action Scene &amp; Audio Engine</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="cinema-shell">
+    <!-- Top Status Bar -->
+    <header class="hud-topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span class="brand-title">NEON RONIN <span class="dim">// SECTOR 09</span></span>
+      </div>
+      <div class="telemetry-pills" id="telemetryPills">
+        <span class="pill" id="actLabel">ACT I — INFILTRATION</span>
+        <span class="pill mono" id="fpsLabel">60 FPS</span>
+        <span class="pill mono" id="timeScaleLabel">1.00x</span>
+        <span class="pill mono" id="voiceLabel">AUDIO: STANDBY</span>
+      </div>
+    </header>
+
+    <!-- Main 16:9 Cinema Stage -->
+    <main class="stage-wrap" id="stageWrap">
+      <canvas id="sceneCanvas"></canvas>
+
+      <!-- Live Audio Frequency Mini-Visualizer -->
+      <canvas id="audioMeter" class="audio-meter" width="180" height="36" aria-hidden="true"></canvas>
+
+      <!-- Start / Title Overlay (unlocks Web Audio API cleanly on user click) -->
+      <div class="overlay-screen" id="startOverlay">
+        <div class="overlay-card">
+          <div class="badge">REAL-TIME CANVAS 2D + WEB AUDIO SYNTHESIS</div>
+          <h1>NEON RONIN</h1>
+          <p class="subtitle">SECTOR 09 // CHOREOGRAPHED ACTION SHORT</p>
+          <p class="desc">
+            5-act procedural combat animation with articulated kinematics, Verlet scarf physics,
+            bullet-time dilation, hit-stop impact frames, and a multi-bus procedural Web Audio
+            soundtrack &amp; foley engine.
+          </p>
+          <button class="btn-launch" id="btnLaunch" type="button">
+            <span class="play-icon">&#9654;</span>
+            <span>LAUNCH SCENE WITH AUDIO</span>
+          </button>
+          <div class="hint-row">
+            <span>Space: Play/Pause</span>
+            <span>&bull;</span>
+            <span>S: Bullet-Time</span>
+            <span>&bull;</span>
+            <span>M: Mute</span>
+            <span>&bull;</span>
+            <span>R: Replay</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- End / Replay Overlay -->
+      <div class="overlay-screen hidden" id="endOverlay">
+        <div class="overlay-card compact">
+          <div class="badge">SEQUENCE COMPLETE // 35.0s</div>
+          <h2>SECTOR CLEARED</h2>
+          <p class="desc">All hostile units neutralized. Procedural score &amp; animation cycle finished.</p>
+          <div class="end-actions">
+            <button class="btn-launch" id="btnReplayEnd" type="button">
+              <span class="play-icon">&#8635;</span>
+              <span>REPLAY ACTION SCENE</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Director & Audio Control Deck -->
+    <footer class="control-deck">
+      <div class="timeline-row">
+        <span class="timecode mono" id="timeCurrent">00.0s</span>
+        <div class="scrubber-wrap">
+          <input
+            type="range"
+            id="timelineSlider"
+            min="0"
+            max="35"
+            step="0.05"
+            value="0"
+            aria-label="Scene timeline scrubber"
+          />
+          <div class="act-markers" aria-hidden="true">
+            <button type="button" class="act-marker" data-time="0" style="left: 0%">I</button>
+            <button type="button" class="act-marker" data-time="6" style="left: 17.14%">II</button>
+            <button type="button" class="act-marker" data-time="14" style="left: 40%">III</button>
+            <button type="button" class="act-marker" data-time="22" style="left: 62.85%">IV</button>
+            <button type="button" class="act-marker" data-time="30.5" style="left: 87.14%">V</button>
+          </div>
+        </div>
+        <span class="timecode mono" id="timeTotal">35.0s</span>
+      </div>
+
+      <div class="controls-row">
+        <div class="btn-group">
+          <button class="ctrl-btn primary" id="btnPlayPause" type="button" title="Play / Pause (Space)">
+            &#9654; Play
+          </button>
+          <button class="ctrl-btn" id="btnRestart" type="button" title="Restart (R)">
+            &#8635; Restart
+          </button>
+          <button class="ctrl-btn" id="btnSlowMo" type="button" title="Manual Bullet-Time (S)">
+            &#9201; Slow-Mo
+          </button>
+          <button class="ctrl-btn active" id="btnCamShake" type="button" title="Toggle Camera Shake">
+            Cam Shake
+          </button>
+        </div>
+
+        <div class="audio-group">
+          <button class="ctrl-btn" id="btnMute" type="button" title="Mute All (M)">
+            &#128266; Audio On
+          </button>
+          <label class="vol-control">
+            <span>SFX</span>
+            <input type="range" id="volSfx" min="0" max="1" step="0.02" value="0.85" />
+          </label>
+          <label class="vol-control">
+            <span>SCORE</span>
+            <input type="range" id="volMusic" min="0" max="1" step="0.02" value="0.72" />
+          </label>
+          <label class="vol-control">
+            <span>RAIN</span>
+            <input type="range" id="volAmb" min="0" max="1" step="0.02" value="0.65" />
+          </label>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="scene.js"></script>
+</body>
+</html>
